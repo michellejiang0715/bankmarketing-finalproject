@@ -37,6 +37,11 @@ We compare a majority baseline, logistic regression, random forest and pretraine
 
 TabICL had the highest AP, but at the 0.50 cutoff it found only 21 of 104 subscribers. We also compare different cutoffs and look at how many subscribers the bank could identify by contacting the highest-ranked customers. Run the additional modeling cells to see these results.
 
+## Conclusions and Next Stops
+Previous campaign outcome was the clearest finding. TabICL gave the strongest ranking in our experiment and its low recall at 0.50 makes the choice of cutoff important. The next steps would be to test on a later period using the full dataset and choose a cutoff on validation data based on how many customers the bank can contact. We should also look at results across customer groups before using the scores to plan outreach. The current sample comes from one bank's historical campaigns and it includes people the bank already chose to contact. This limits what we can conclude about other customers and future campaigns.
+
+
+
 ## How to run
 
 From the project folder, install the packages and open Jupyter:
