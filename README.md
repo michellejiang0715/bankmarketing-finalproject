@@ -6,6 +6,11 @@ This project aims to develop a predictive model that determines whether a custom
 
 We use the 4,521-row sample from the [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing). The target is `y` (yes/no). We keep `unknown` as a category, account for previous contact and use only information available before the recorded call. We exclude call duration to avoid data leakage. We use a stratified 80/20 train/test split with seed 42 and conduct EDA on the training data.
 
+## Models and Methods
+In the EDA notebook, we compared subscription rates and group sizes for categorical variables. For numeric variables, we measured point biserial correlation with the yes/no outcome and looked at subscription rates across balance quartiles. We used only the training rows for these comparisons.
+
+We used a stratified 80/20 split with a fixed random seed. We compared a majority class baseline, logistic regression, random forest, and TabICL v2 on the same holdout. Logistic regression and random forest used training fitted one hot encoding and numeric scaling. TabICL used the Hugging Face checkpoint and took the labeled training rows as context for predicting the test rows. We used one TabICL ensemble member and fixed settings across all models. Our main metric was average precision (AP). We also reported ROC AUC and the recall at a 0.50 cutoff. We shuffled one test feature at a time to see which inputs the fitted random forest relied on most.
+
 ## Files
 
 - `01_eda.ipynb`: data quality, subscription rates and associations between features and the target.
