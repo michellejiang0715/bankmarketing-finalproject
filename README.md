@@ -1,2 +1,43 @@
 # bankmarketing-finalproject
-This project aims to develop a predictive model that determines whether a customer is likely to subscribe to a bank term deposit based on their demographic information, financial characteristics, and previous marketing interactions.
+
+This project aims to develop a predictive model that determines whether a customer is likely to subscribe to a bank term deposit based on their demographic information, financial characteristics, and previous marketing interactions. We also explore how the bank could use the model to decide which customers to contact.
+
+## Data
+
+We use the 4,521-row sample from the [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing). The target is `y` (yes/no). We keep `unknown` as a category, account for previous contact and use only information available before the recorded call. We exclude call duration to avoid data leakage. We use a stratified 80/20 train/test split with seed 42 and conduct EDA on the training data.
+
+## Files
+
+- `01_eda.ipynb`: data quality, subscription rates and associations between features and the target.
+- `02_modeling.ipynb`: model training, evaluation, feature importance and outreach analysis.
+- `bank_data.py`: shared data loading, feature preparation and train/test split.
+- `data/bank.csv`: dataset.
+- `requirements.txt`: Python packages needed to run the project.
+
+## Results
+
+We compare a majority baseline, logistic regression, random forest and pretrained TabICL v2. We use average precision (AP) as our main metric because most customers did not subscribe. We also report ROC-AUC, accuracy, precision and recall.
+
+| Model | Test AP |
+|---|---:|
+| TabICL v2 | 0.392 |
+| Random forest | 0.370 |
+| Logistic regression | 0.329 |
+| Majority baseline | 0.115 |
+
+TabICL had the highest AP, but at the 0.50 cutoff it found only 21 of 104 subscribers. We also compare different cutoffs and look at how many subscribers the bank could identify by contacting the highest-ranked customers. Run the additional modeling cells to see these results.
+
+## How to run
+
+From the project folder, install the packages and open Jupyter:
+
+```bash
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+Run `01_eda.ipynb` and then `02_modeling.ipynb` from top to bottom. TabICL downloads its pretrained checkpoint from Hugging Face on the first run. If the checkpoint is already downloaded, set `TABICL_CHECKPOINT` to its local path. The model can run on a CPU or use CUDA when available. Package versions are not pinned because the original environment versions were not recorded.
+
+## Limitations
+
+We use historical data and one train/test split. We would test on a later campaign to see whether the results hold up and use separate validation data to choose a cutoff. We would also consider calling costs, subscription value, calibration and fairness before using the model in practice.
