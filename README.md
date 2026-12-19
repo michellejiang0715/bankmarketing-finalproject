@@ -7,7 +7,9 @@ We wanted to find out which customer and campaign characteristics are associated
 
 ## Data
 
-We use the 4,521-row sample from the [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing). The target is `y` (yes/no). We keep `unknown` as a category, account for previous contact and use only information available before the recorded call. We exclude call duration to avoid data leakage. We use a stratified 80/20 train/test split with seed 42 and conduct EDA on the training data.
+We use the 4,521-row sample from the [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing). The target is `y` (yes/no). We keep `unknown` as a category, account for previous contact and use only information available before the recorded call. We exclude call duration to avoid data leakage. We use a stratified 80/20 train/test split with seed 42 and conduct EDA on the training data. The sample represents about 10% of the full bank-full.csv file. We chose it so the Hugging Face comparison would be practical on a laptop. UCI Bank Marketing dataset
+
+The training and test sets had 3,616 and 905 rows, with a subscription rate of about 11.5% in each. The sample contained no exact duplicate rows. Some columns had an explicit unknown category which we kept. We excluded call duration because it only becomes available after the recorded call. We assumed the bank knows the planned call date and channel and then we converted the campaign contact count into the number of earlier attempts and recorded whether the customer had been contacted in a previous campaign separately from the number of days since that contact.
 
 ## Models and Methods
 In the EDA notebook, we compared subscription rates and group sizes for categorical variables. For numeric variables, we measured point biserial correlation with the yes/no outcome and looked at subscription rates across balance quartiles. We used only the training rows for these comparisons.
