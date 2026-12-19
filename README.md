@@ -1,6 +1,6 @@
 # bankmarketing-finalproject
 
-#Introduction
+# Introduction
 
 We wanted to find out which customer and campaign characteristics are associated with a customer subscribing to a term deposit, and how well we could predict that outcome before a recorded marketing call. Previous campaign outcome showed the clearest pattern in our analysis. The pretrained TabICL model had the highest average precision on our test split, although it still missed most subscribers at the default cutoff.
 
